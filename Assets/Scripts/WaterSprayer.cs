@@ -5,33 +5,35 @@ public class WaterSprayer : MonoBehaviour
     public float maxWater = 100f;
     public float drainPerSecond = 15f;
     public float refillPerSecond = 40f;
-    public float range = 10f;
-    [Range(0.5f, 1f)] public float aimTolerance = 0.95f;
+    public float maxRange = 12f;
+    public float sprayRadius = 2.5f;
     public Transform[] refillPoints;
     public float refillRadius = 6f;
     public ParticleSystem sprayEffect;
     public AudioSource spraySound;
     public float sprayVolume = 0.6f;
+
     public float Water { get; private set; }
     public float WaterPercent { get { return Water / maxWater; } }
     public bool Spraying { get; private set; }
     public bool NearWater { get; private set; }
 
-    Transform cam;
+    Camera cam;
+    Vector3 aimPoint;
 
     void Start()
     {
         Water = maxWater;
-        cam = Camera.main != null ? Camera.main.transform : GetComponentInChildren<Camera>().transform;
+        cam = Camera.main != null ? Camera.main : GetComponentInChildren<Camera>();
     }
 
     void Update()
     {
         if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)
         {
-        Spraying = false;
-        SetEffect(false);
-        return;
+            Spraying = false;
+            SetEffect(false);
+            return;
         }
 
         NearWater = IsNearWater();
@@ -40,6 +42,8 @@ public class WaterSprayer : MonoBehaviour
         if (Spraying)
         {
             Water = Mathf.Max(0f, Water - drainPerSecond * Time.deltaTime);
+            aimPoint = GetAimPoint();
+            AimEffect();
             DouseFires();
         }
         else if (NearWater)
@@ -49,14 +53,60 @@ public class WaterSprayer : MonoBehaviour
         SetEffect(Spraying);
     }
 
+    Vector3 SprayOrigin()
+    {
+        return sprayEffect != null ? sprayEffect.transform.position : transform.position + Vector3.up * 1.1f;
+    }
+
+    Vector3 GetAimPoint()
+    {
+        Ray ray = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        RaycastHit[] hits = Physics.RaycastAll(ray, 200f, ~0, QueryTriggerInteraction.Ignore);
+
+        float best = float.MaxValue;
+        Vector3 point = ray.GetPoint(maxRange + 10f);
+        foreach (RaycastHit h in hits)
+        {
+            if (h.transform.IsChildOf(transform)) continue;
+            if (h.distance < best)
+            {
+                best = h.distance;
+                point = h.point;
+            }
+        }
+
+        Vector3 origin = SprayOrigin();
+        Vector3 d = point - origin;
+        if (d.magnitude > maxRange) point = origin + d.normalized * maxRange;
+        return point;
+    }
+
+    void AimEffect()
+    {
+        if (sprayEffect == null) return;
+
+        Transform t = sprayEffect.transform;
+        Vector3 dir = aimPoint - t.position;
+        float dist = dir.magnitude;
+        if (dist < 0.3f) return;
+
+        t.rotation = Quaternion.LookRotation(dir);
+
+        var main = sprayEffect.main;
+        main.gravityModifier = 0f;
+        float life = main.startLifetime.constant;
+        main.startSpeed = dist / life;
+    }
+
     void DouseFires()
     {
+        float r2 = sprayRadius * sprayRadius;
         foreach (Burnable b in Burnable.All)
         {
             if (b.state != Burnable.State.Burning) continue;
-            Vector3 to = (b.transform.position + Vector3.up * 0.5f) - cam.position;
-            if (to.magnitude > range) continue;
-            if (Vector3.Dot(cam.forward, to.normalized) < aimTolerance) continue;
+            Vector3 d = b.transform.position - aimPoint;
+            d.y = 0f;
+            if (d.sqrMagnitude > r2) continue;
             b.Douse(Time.deltaTime);
         }
     }
@@ -87,8 +137,15 @@ public class WaterSprayer : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
-        if (refillPoints == null) return;
-        foreach (Transform p in refillPoints)
-            if (p != null) Gizmos.DrawWireSphere(p.position, refillRadius);
+        if (refillPoints != null)
+        {
+            foreach (Transform p in refillPoints)
+                if (p != null) Gizmos.DrawWireSphere(p.position, refillRadius);
+        }
+        if (Application.isPlaying && Spraying)
+        {
+            Gizmos.color = Color.blue;
+            Gizmos.DrawWireSphere(aimPoint, sprayRadius);
+        }
     }
 }

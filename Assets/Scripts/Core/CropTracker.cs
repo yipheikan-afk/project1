@@ -8,7 +8,8 @@ public class CropTracker : MonoBehaviour
     {
         Healthy,
         Burning,
-        Destroyed
+        Destroyed,
+        Harvested
     }
 
     [Header("Runtime Status")]
@@ -17,6 +18,7 @@ public class CropTracker : MonoBehaviour
     [SerializeField] private int burningCrops;
     [SerializeField] private int destroyedCrops;
     [SerializeField] private int savedCount;
+    [SerializeField] private int harvestedCrops;
 
     private Dictionary<GameObject, CropState> cropStates
         = new Dictionary<GameObject, CropState>();
@@ -26,12 +28,13 @@ public class CropTracker : MonoBehaviour
     public int BurningCrops => burningCrops;
     public int DestroyedCrops => destroyedCrops;
     public int SavedCount => savedCount;
+    public int HarvestedCrops => harvestedCrops;
 
     public bool IsInitialized { get; private set; }
 
     public float HealthyRate => totalCrops > 0
-        ? (float)healthyCrops / totalCrops * 100f
-        : 0f;
+     ? (float)(healthyCrops + harvestedCrops) / totalCrops * 100f
+     : 0f;
 
     private IEnumerator Start()
     {
@@ -52,6 +55,7 @@ public class CropTracker : MonoBehaviour
         healthyCrops = totalCrops;
         burningCrops = 0;
         destroyedCrops = 0;
+        harvestedCrops = 0;
         savedCount = 0;
 
         IsInitialized = true;
@@ -137,5 +141,17 @@ public class CropTracker : MonoBehaviour
     {
         if (Application.isPlaying)
             MarkDestroyed(FindCrop(CropState.Burning));
+    }
+
+
+    public bool MarkHarvested(GameObject crop)
+    {
+        if (!HasState(crop, CropState.Healthy))
+            return false;
+
+        cropStates[crop] = CropState.Harvested;
+        healthyCrops--;
+        harvestedCrops++;
+        return true;
     }
 }

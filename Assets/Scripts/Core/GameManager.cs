@@ -29,6 +29,9 @@ public class GameManager : MonoBehaviour
     [Range(0f, 100f)]
     [SerializeField] private float requiredHealthyRate = 50f;
 
+    [SerializeField] private int deliveryTarget = 50;
+    public int DeliveryTarget => deliveryTarget;
+
     [Header("References")]
     [SerializeField] private CropTracker cropTracker;
     [SerializeField] private ScoreManager scoreManager;
@@ -99,6 +102,12 @@ public class GameManager : MonoBehaviour
 
         remainingTime -= Time.deltaTime;
 
+        if (scoreManager != null && scoreManager.DeliveredCrops >= deliveryTarget)
+        {
+            EndGame();
+            return;
+        }
+
         if (remainingTime <= 0f)
         {
             remainingTime = 0f;
@@ -136,9 +145,10 @@ public class GameManager : MonoBehaviour
 
         finalHealthyRate = cropTracker.HealthyRate;
 
-        result = finalHealthyRate >= requiredHealthyRate
-            ? GameResult.Victory
-            : GameResult.Defeat;
+        int delivered = scoreManager != null ? scoreManager.DeliveredCrops : 0;
+        bool farmOk = finalHealthyRate >= requiredHealthyRate;
+        bool targetOk = delivered >= deliveryTarget;
+        result = (farmOk && targetOk) ? GameResult.Victory : GameResult.Defeat;
 
         Time.timeScale = 0f;
 

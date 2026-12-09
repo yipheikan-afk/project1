@@ -79,9 +79,18 @@ public class ResultUI : MonoBehaviour
 
         resultTitleText.color = resultColor;
 
+        int delivered = scoreManager.DeliveredCrops;
+        int deliveryTarget = gameManager.DeliveryTarget;
+        bool farmOk = gameManager.FinalHealthyRate >= gameManager.RequiredHealthyRate;
+        bool targetOk = delivered >= deliveryTarget;
+
         resultMessageText.text = victory
-            ? "You successfully protected the farm!"
-            : "The crop protection target was not reached.";
+            ? "You protected the farm and delivered enough crops!"
+            : (!farmOk && !targetOk)
+                ? "Too much of the farm burned and not enough crops were delivered."
+                : !targetOk
+                    ? "You did not deliver enough crops to the house."
+                    : "Too much of the farm was lost to the fire.";
 
         float finalRate = gameManager.FinalHealthyRate;
 
@@ -95,6 +104,7 @@ public class ResultUI : MonoBehaviour
         finalRateFill.color = resultColor;
 
         statisticsText.text =
+            $"Crops Delivered: {delivered} / {deliveryTarget}\n" +
             $"Healthy Crops: {cropTracker.HealthyCrops} / {cropTracker.TotalCrops}\n" +
             $"Burning Crops: {cropTracker.BurningCrops}\n" +
             $"Destroyed Crops: {cropTracker.DestroyedCrops}\n" +

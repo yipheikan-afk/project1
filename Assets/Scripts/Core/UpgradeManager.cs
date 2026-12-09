@@ -27,6 +27,17 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private float movementIncrease = 3f;
     [SerializeField] private int movementLevel = 0;
 
+    [SerializeField] private CropCarrier cropCarrier;
+
+    [Header("Carry Capacity")]
+    [SerializeField] private int carryCost = 30;
+    [SerializeField] private int carryIncrease = 2;
+    [SerializeField] private int carryLevel = 0;
+
+    public int CarryLevel => carryLevel;
+    public int CarryCost => carryCost;
+    public float CurrentCarry => cropCarrier.Capacity;
+    public float CarryIncrease => carryIncrease;
     public int MaxUpgradeLevel => maxUpgradeLevel;
 
     public int CapacityLevel => capacityLevel;
@@ -105,5 +116,21 @@ public class UpgradeManager : MonoBehaviour
 
         Debug.Log("Movement speed upgraded: "
             + playerMovement.speed);
+    }
+
+
+    public void UpgradeCarry()
+    {
+        if (!CanUpgrade || cropCarrier == null)
+            return;
+
+        if (carryLevel >= maxUpgradeLevel)
+            return;
+
+        if (!scoreManager.TrySpendPoints(carryCost))
+            return;
+
+        cropCarrier.AddCapacity(carryIncrease);
+        carryLevel++;
     }
 }

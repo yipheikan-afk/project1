@@ -6,7 +6,7 @@ public class Burnable : MonoBehaviour
     public static List<Burnable> All = new List<Burnable>();
     public static GameObject sharedFirePrefab;
 
-    public enum State { Healthy, Burning, Burnt }
+    public enum State { Healthy, Burning, Burnt, Harvested }
     public State state = State.Healthy;
 
     public float burnTime = 14f;
@@ -95,5 +95,14 @@ public class Burnable : MonoBehaviour
             if (m.HasProperty("_BaseColor")) m.SetColor("_BaseColor", burntColor);
             else if (m.HasProperty("_Color")) m.SetColor("_Color", burntColor);
         }
+    }
+
+    public bool Harvest()
+    {
+        if (state != State.Healthy) return false;
+        state = State.Harvested;
+        GameManager.Instance?.Crops?.MarkHarvested(gameObject);
+        gameObject.SetActive(false);
+        return true;
     }
 }

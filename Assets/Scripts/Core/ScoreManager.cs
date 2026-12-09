@@ -5,9 +5,10 @@ public class ScoreManager : MonoBehaviour
     [Header("Runtime Status")]
     [SerializeField] private int availablePoints = 0;
     [SerializeField] private int totalScore = 0;
-
+    [SerializeField] private int deliveredCrops = 0;
     public int AvailablePoints => availablePoints;
     public int TotalScore => totalScore;
+    public int DeliveredCrops => deliveredCrops;
 
     public void AddScore(int amount)
     {
@@ -44,5 +45,12 @@ public class ScoreManager : MonoBehaviour
     {
         if (Application.isPlaying)
             TrySpendPoints(40);
+    }
+
+    public void RegisterDelivery(int count, int pointsEach)
+    {
+        if (count <= 0) return;
+        deliveredCrops += count;
+        AddScore(count * pointsEach);
     }
 }

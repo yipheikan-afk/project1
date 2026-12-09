@@ -87,10 +87,11 @@ public class MainMenuUI : MonoBehaviour
         float target = gameManager.RequiredHealthyRate;
 
         missionText.text =
-            "<b>YOUR MISSION</b>\n\n" +
-            "Extreme heat and dry conditions threaten the farm.\n" +
-            "Manage your water resources and protect at least\n" +
-            $"{target:0.##}% of the crops for {minutes:0.##} minutes.";
+    "<b>YOUR MISSION</b>\n\n" +
+    "Extreme heat and dry conditions threaten the farm.\n" +
+    $"Harvest {gameManager.DeliveryTarget} crops and bring them to the house,\n" +
+    $"while keeping at least {target:0.##}% of the farm safe from fire.\n" +
+    $"You have {minutes:0.##} minutes.";
     }
 
     private void HandlePauseInput()

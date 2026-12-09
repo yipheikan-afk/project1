@@ -28,6 +28,10 @@ public class UpgradeMenuUI : MonoBehaviour
     [SerializeField] private Button refillButton;
     [SerializeField] private Button closeButton;
 
+    [SerializeField] private TMP_Text carryInfoText;
+    [SerializeField] private Button carryButton;
+    private TMP_Text carryButtonText;
+
     private TMP_Text capacityButtonText;
     private TMP_Text movementButtonText;
     private TMP_Text refillButtonText;
@@ -53,6 +57,12 @@ public class UpgradeMenuUI : MonoBehaviour
         movementButton.onClick.AddListener(BuyMovement);
         refillButton.onClick.AddListener(BuyRefill);
         closeButton.onClick.AddListener(CloseMenu);
+
+        if (carryButton != null)
+        {
+            carryButtonText = carryButton.GetComponentInChildren<TMP_Text>(true);
+            carryButton.onClick.AddListener(BuyCarry);
+        }
     }
 
     private void Start()
@@ -156,6 +166,21 @@ public class UpgradeMenuUI : MonoBehaviour
             refillButton,
             refillButtonText
         );
+
+        if (carryButton != null && carryInfoText != null && carryButtonText != null)
+        {
+            RefreshUpgrade(
+                "Carry Capacity",
+                upgradeManager.CarryLevel,
+                upgradeManager.CurrentCarry,
+                upgradeManager.CarryIncrease,
+                upgradeManager.CarryCost,
+                "",
+                carryInfoText,
+                carryButton,
+                carryButtonText
+            );
+        }
     }
 
     private void RefreshUpgrade(
@@ -190,4 +215,12 @@ public class UpgradeMenuUI : MonoBehaviour
             ? "MAX LEVEL"
             : $"Upgrade - {cost} P";
     }
+
+
+    private void BuyCarry()
+    {
+        upgradeManager.UpgradeCarry();
+        RefreshUI();
+    }
+
 }

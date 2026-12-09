@@ -30,11 +30,16 @@ public class HUDManager : MonoBehaviour
     [SerializeField] private TMP_Text movementLevelText;
     [SerializeField] private TMP_Text refillLevelText;
 
+    [Header("Delivery References")]
+    [SerializeField] private TMP_Text deliveredText;
+    [SerializeField] private TMP_Text carryLevelText;
+
     private void Update()
     {
         UpdateTimer();
         UpdatePoints();
         UpdateCropRate();
+        UpdateDelivered();
         UpdateWater();
         UpdateEquipment();
     }
@@ -121,6 +126,12 @@ public class HUDManager : MonoBehaviour
             "Refill Speed",
             upgradeManager.RefillLevel
         );
+
+                UpdateEquipmentLevel(
+            carryLevelText,
+            "Carry Capacity",
+            upgradeManager.CarryLevel
+        );
     }
 
     private void UpdateEquipmentLevel(
@@ -144,4 +155,20 @@ public class HUDManager : MonoBehaviour
         else
             levelText.color = Color.white;
     }
+
+    private void UpdateDelivered()
+    {
+        if (deliveredText == null)
+            return;
+
+        int delivered = scoreManager.DeliveredCrops;
+        int target = gameManager.DeliveryTarget;
+
+        deliveredText.text = $"Delivered: {delivered} / {target}";
+
+        deliveredText.color = delivered >= target
+            ? new Color32(168, 223, 148, 255)
+            : Color.white;
+    }
+
 }
