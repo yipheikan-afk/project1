@@ -67,4 +67,12 @@ public class CropFruit : MonoBehaviour
             if (fruit != null) fruit.SetActive(visible);
         }
     }
+
+    public void Ripen()
+    {
+        if (isBurnt) return;
+        hasFruit = true;
+        timer = 0f;
+        SetFruitVisible(true);
+    }
 }

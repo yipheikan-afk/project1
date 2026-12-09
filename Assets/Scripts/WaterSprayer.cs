@@ -12,7 +12,7 @@ public class WaterSprayer : MonoBehaviour
     public ParticleSystem sprayEffect;
     public AudioSource spraySound;
     public float sprayVolume = 0.6f;
-
+    public float minWater = 0f;
     public float Water { get; private set; }
     public float WaterPercent { get { return Water / maxWater; } }
     public bool Spraying { get; private set; }
@@ -36,12 +36,14 @@ public class WaterSprayer : MonoBehaviour
             return;
         }
 
+        if (Water < minWater) Water = minWater;
+
         NearWater = IsNearWater();
         Spraying = Input.GetMouseButton(0) && Water > 0f;
 
         if (Spraying)
         {
-            Water = Mathf.Max(0f, Water - drainPerSecond * Time.deltaTime);
+            Water = Mathf.Max(minWater, Water - drainPerSecond * Time.deltaTime);
             aimPoint = GetAimPoint();
             AimEffect();
             DouseFires();

@@ -5703,6 +5703,7 @@ Transform:
   - {fileID: 327519333}
   - {fileID: 1453547713}
   - {fileID: 1744393588}
+  - {fileID: 1727828181}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &451200696
@@ -22234,6 +22235,64 @@ Transform:
   - {fileID: 558591019}
   m_Father: {fileID: 1907379273}
   m_LocalEulerAnglesHint: {x: 5, y: 90, z: 0}
+--- !u!1 &1727828180
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1727828181}
+  - component: {fileID: 1727828182}
+  m_Layer: 0
+  m_Name: DemoMode
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1727828181
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727828180}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -8.53537, y: 0.00006, z: -5.04546}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 418195322}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1727828182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1727828180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cd09db89c1084d48a85f631dc9c1e46, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DemoMode
+  toggleKey: 283
+  addPointsKey: 284
+  igniteKey: 285
+  addCropsKey: 286
+  ripenKey: 287
+  fireIntervalMultiplier: 2
+  spreadMultiplier: 0.5
+  burnTimeMultiplier: 2
+  minWaterInDemo: 10
+  extraSpeed: 2
+  pointsToAdd: 50
+  cropsToAdd: 10
+  minIgniteDistance: 4
+  showLabel: 1
 --- !u!1 &1729247620
 GameObject:
   m_ObjectHideFlags: 0
@@ -27535,6 +27594,7 @@ MonoBehaviour:
   sprayEffect: {fileID: 1856446060}
   spraySound: {fileID: 0}
   sprayVolume: 0.6
+  minWater: 0
 --- !u!114 &1907379270 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 114963311885979670, guid: 11aaea5348574644a9eb4f4504fcce3f, type: 3}

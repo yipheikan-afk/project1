@@ -19,6 +19,9 @@ public class Burnable : MonoBehaviour
     public Color burntColor = new Color(0.12f, 0.08f, 0.06f);
     public static GameObject steamPrefab;
 
+    public static float spreadScale = 1f;
+    public static float burnTimeScale = 1f;
+
     float burnTimer, nextSpread, wet, immuneUntil;
     GameObject fireInstance;
 
@@ -66,7 +69,7 @@ public class Burnable : MonoBehaviour
             nextSpread = Time.time + spreadInterval;
             Spread();
         }
-        if (burnTimer >= burnTime) BurnOut();
+        if (burnTimer >= burnTime * burnTimeScale) BurnOut();
     }
 
     void Spread()
@@ -77,7 +80,7 @@ public class Burnable : MonoBehaviour
             Burnable b = All[i];
             if (b == this || b.state != State.Healthy) continue;
             if ((b.transform.position - transform.position).sqrMagnitude > r2) continue;
-            if (Random.value < spreadChance) b.Ignite();
+            if (Random.value < spreadChance * spreadScale) b.Ignite();
         }
     }
 

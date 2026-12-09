@@ -127,11 +127,13 @@ public class HUDManager : MonoBehaviour
             upgradeManager.RefillLevel
         );
 
-                UpdateEquipmentLevel(
+        UpdateEquipmentLevel(
             carryLevelText,
             "Carry Capacity",
             upgradeManager.CarryLevel
         );
+
+
     }
 
     private void UpdateEquipmentLevel(
