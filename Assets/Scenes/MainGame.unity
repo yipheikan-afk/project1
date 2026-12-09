@@ -3045,7 +3045,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -20}
+  m_AnchoredPosition: {x: 0, y: -60}
   m_SizeDelta: {x: 300, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &231881866
@@ -10351,9 +10351,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CropSpawner
   cropPrefab: {fileID: 3197416869216421395, guid: 1c6f99c9eccf3c842ae8be4cf897b423, type: 3}
-  rows: 8
-  columns: 8
-  spacing: 3
+  moreCrops:
+  - {fileID: 3514213104660663845, guid: 083361bd3df408c4496c07d7271da50a, type: 3}
+  - {fileID: 1583309977361172327, guid: d6735be513245fe41a6a9e8db1f80d67, type: 3}
+  - {fileID: 3180349129358168400, guid: 4635a4246f1584d40aabb691efb30fba, type: 3}
+  mixMode: 0
+  fieldSize: {x: 24, y: 24}
+  edgeMargin: 1
+  rowsRange: {x: 6, y: 9}
+  columnsRange: {x: 8, y: 14}
+  maxMissingChance: 0.15
+  jitter: 0.25
+  scaleRange: {x: 0.85, y: 1.15}
+  randomRotation: 1
 --- !u!1 &656495718
 GameObject:
   m_ObjectHideFlags: 0
@@ -16141,9 +16151,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CropSpawner
   cropPrefab: {fileID: 3197416869216421395, guid: 1c6f99c9eccf3c842ae8be4cf897b423, type: 3}
-  rows: 8
-  columns: 8
-  spacing: 3
+  moreCrops:
+  - {fileID: 3514213104660663845, guid: 083361bd3df408c4496c07d7271da50a, type: 3}
+  - {fileID: 1583309977361172327, guid: d6735be513245fe41a6a9e8db1f80d67, type: 3}
+  - {fileID: 3180349129358168400, guid: 4635a4246f1584d40aabb691efb30fba, type: 3}
+  mixMode: 0
+  fieldSize: {x: 24, y: 24}
+  edgeMargin: 1
+  rowsRange: {x: 6, y: 9}
+  columnsRange: {x: 8, y: 14}
+  maxMissingChance: 0.15
+  jitter: 0.25
+  scaleRange: {x: 0.85, y: 1.15}
+  randomRotation: 1
 --- !u!1001 &1175384772
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18489,9 +18509,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CropSpawner
   cropPrefab: {fileID: 3197416869216421395, guid: 1c6f99c9eccf3c842ae8be4cf897b423, type: 3}
-  rows: 8
-  columns: 8
-  spacing: 3
+  moreCrops:
+  - {fileID: 3514213104660663845, guid: 083361bd3df408c4496c07d7271da50a, type: 3}
+  - {fileID: 1583309977361172327, guid: d6735be513245fe41a6a9e8db1f80d67, type: 3}
+  - {fileID: 3180349129358168400, guid: 4635a4246f1584d40aabb691efb30fba, type: 3}
+  mixMode: 0
+  fieldSize: {x: 24, y: 24}
+  edgeMargin: 1
+  rowsRange: {x: 6, y: 9}
+  columnsRange: {x: 8, y: 14}
+  maxMissingChance: 0.15
+  jitter: 0.25
+  scaleRange: {x: 0.85, y: 1.15}
+  randomRotation: 1
 --- !u!1 &1404779120
 GameObject:
   m_ObjectHideFlags: 0
@@ -20211,7 +20241,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   gameDuration: 300
   requiredHealthyRate: 50
-  deliveryTarget: 50
+  deliveryTarget: 60
   cropTracker: {fileID: 1453547714}
   scoreManager: {fileID: 327519334}
   currentState: 0
@@ -20325,9 +20355,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CropSpawner
   cropPrefab: {fileID: 3197416869216421395, guid: 1c6f99c9eccf3c842ae8be4cf897b423, type: 3}
-  rows: 8
-  columns: 8
-  spacing: 3
+  moreCrops:
+  - {fileID: 3514213104660663845, guid: 083361bd3df408c4496c07d7271da50a, type: 3}
+  - {fileID: 1583309977361172327, guid: d6735be513245fe41a6a9e8db1f80d67, type: 3}
+  - {fileID: 3180349129358168400, guid: 4635a4246f1584d40aabb691efb30fba, type: 3}
+  mixMode: 0
+  fieldSize: {x: 24, y: 24}
+  edgeMargin: 1
+  rowsRange: {x: 6, y: 9}
+  columnsRange: {x: 8, y: 14}
+  maxMissingChance: 0.15
+  jitter: 0.25
+  scaleRange: {x: 0.85, y: 1.15}
+  randomRotation: 1
 --- !u!1 &1564096448
 GameObject:
   m_ObjectHideFlags: 0
@@ -22658,7 +22698,7 @@ MonoBehaviour:
   movementLevel: 0
   cropCarrier: {fileID: 1907379289}
   carryCost: 30
-  carryIncrease: 2
+  carryIncrease: 3
   carryLevel: 0
 --- !u!1 &1744505099
 GameObject:
@@ -27578,9 +27618,9 @@ MonoBehaviour:
   dropOffPoint: {fileID: 339964093}
   carryText: {fileID: 1452286737}
   harvestKey: 102
-  capacity: 5
+  capacity: 9
   reach: 2.5
-  harvestTime: 0.35
+  harvestTime: 0.5
   dropOffRadius: 5
   pointsPerCrop: 5
   promptText: {fileID: 691393617}

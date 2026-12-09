@@ -41,7 +41,8 @@ public class CropCarrier : MonoBehaviour
             if (harvestTimer >= harvestTime)
             {
                 harvestTimer = 0f;
-                if (target.Harvest()) Carried++;
+                int got = target.HarvestFruit();
+                if (got > 0) Carried = Mathf.Min(capacity, Carried + got);
             }
         }
         else harvestTimer = 0f;
@@ -64,7 +65,7 @@ public class CropCarrier : MonoBehaviour
         float bestDist = reach;
         foreach (Burnable b in Burnable.All)
         {
-            if (b.state != Burnable.State.Healthy) continue;
+            if (!b.CanHarvest) continue;
             float d = FlatDistance(b.transform.position);
             if (d <= bestDist) { bestDist = d; best = b; }
         }

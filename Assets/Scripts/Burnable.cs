@@ -105,4 +105,28 @@ public class Burnable : MonoBehaviour
         gameObject.SetActive(false);
         return true;
     }
+
+    CropFruit fruit;
+
+    void Awake()
+    {
+        fruit = GetComponent<CropFruit>();
+    }
+
+    public bool CanHarvest
+    {
+        get
+        {
+            return state == State.Healthy &&
+                   (fruit == null || (fruit.hasFruit && !fruit.isBurnt));
+        }
+    }
+
+    public int HarvestFruit()
+    {
+        if (!CanHarvest) return 0;
+        if (fruit != null) return fruit.Harvest();
+        return Harvest() ? 1 : 0;   // prefab with no CropFruit: take the whole plant once
+    }
+
 }

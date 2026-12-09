@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 108197223155137358}
   - component: {fileID: -4588494375604330835}
   - component: {fileID: 8075112407843748297}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Corn_Plant
   m_TagString: Crop
   m_Icon: {fileID: 0}
@@ -154,10 +154,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Burnable
   state: 0
   burnTime: 14
-  spreadRadius: 3.5
+  spreadRadius: 3.2
   rescuePoints: 10
   spreadInterval: 2.5
-  spreadChance: 0.12
+  spreadChance: 0.08
   waterNeeded: 1.5
   immuneTime: 6
   burntColor: {r: 0.12, g: 0.08, b: 0.06, a: 1}
@@ -190,6 +190,10 @@ PrefabInstance:
     - target: {fileID: 1000013408786146, guid: 525cdbe33e2709049b014f3e3748e15a, type: 3}
       propertyPath: m_Name
       value: Corn_Fruit
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000013408786146, guid: 525cdbe33e2709049b014f3e3748e15a, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4000010194317196, guid: 525cdbe33e2709049b014f3e3748e15a, type: 3}
       propertyPath: m_LocalScale.x

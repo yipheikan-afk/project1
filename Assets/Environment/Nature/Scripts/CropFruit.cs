@@ -6,6 +6,7 @@ public class CropFruit : MonoBehaviour
     public GameObject[] fruitVisuals;
     public int fruitYield = 3;
     public float growTime = 15f;
+    public float startRipeChance = 0.5f;
 
     [Header("State")]
     public bool isBurnt = false;
@@ -15,7 +16,17 @@ public class CropFruit : MonoBehaviour
 
     void Start()
     {
-        SetFruitVisible(false);
+        growTime *= Random.Range(0.8f, 1.3f);
+
+        if (Random.value < startRipeChance)
+        {
+            hasFruit = true;
+            SetFruitVisible(true);
+        }
+        else
+        {
+            SetFruitVisible(false);
+        }
     }
 
     void Update()
