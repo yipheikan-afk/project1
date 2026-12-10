@@ -11780,6 +11780,7 @@ GameObject:
   - component: {fileID: 692121043}
   - component: {fileID: 692121044}
   - component: {fileID: 692121045}
+  - component: {fileID: 692121046}
   m_Layer: 0
   m_Name: ClimateManager
   m_TagString: Untagged
@@ -11817,7 +11818,9 @@ MonoBehaviour:
   gameManager: {fileID: 1546764602}
   demoMode: {fileID: 1727828182}
   sunLight: {fileID: 1372258871}
-  heatwaveStartTime: 120
+  heatwaveAudio: {fileID: 692121046}
+  warningSoundDuration: 3
+  heatwaveStartTime: 5
   transitionDuration: 3
   normalSkyTint: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   normalSunSize: 0.06
@@ -11854,7 +11857,7 @@ MonoBehaviour:
   targetTerrain: {fileID: 1005285340}
   normalGrass: {fileID: 8574412962073106934, guid: 1f29d087e8a998a4f95b97e7791ade66, type: 2}
   heatwaveGrass: {fileID: 8574412962073106934, guid: 32e6ca8af05803044ae296e2523d48c7, type: 2}
-  hideDetailsInHeatwave: 1
+  hideDetailsInHeatwave: 0
   hideTreesInHeatwave: 1
 --- !u!114 &692121045
 MonoBehaviour:
@@ -11886,6 +11889,103 @@ MonoBehaviour:
     heatwave: {fileID: 2100000, guid: 2ed4093fd42a24f44801d14b0f33a12b, type: 2}
   - normal: {fileID: 2100000, guid: 7da7c3a003bf2d949bac1d4b7b1663f1, type: 2}
     heatwave: {fileID: 2100000, guid: 2ed4093fd42a24f44801d14b0f33a12b, type: 2}
+--- !u!82 &692121046
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692121041}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 89402fcba84e44542abea95f83c61e01, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 0.6
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &692883119
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23817,7 +23917,7 @@ MonoBehaviour:
   fireIntervalMultiplier: 2
   spreadMultiplier: 0.5
   burnTimeMultiplier: 2
-  minWaterInDemo: 10
+  minWaterInDemo: 0
   extraSpeed: 2
   pointsToAdd: 50
   cropsToAdd: 10

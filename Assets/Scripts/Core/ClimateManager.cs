@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class ClimateManager : MonoBehaviour
@@ -7,12 +8,19 @@ public class ClimateManager : MonoBehaviour
     [SerializeField] private DemoMode demoMode;
     [SerializeField] private Light sunLight;
 
+    [Header("Heatwave Audio")]
+    [SerializeField] private AudioSource heatwaveAudio;
+    [SerializeField] private float warningSoundDuration = 3f;
+
+    private Coroutine warningSoundCoroutine;
+
     [Header("Heatwave Timing")]
-    [SerializeField] private float heatwaveStartTime = 150f;
+    [SerializeField] private float heatwaveStartTime = 120f;
     [SerializeField] private float transitionDuration = 5f;
 
     [Header("Normal Skybox")]
-    [SerializeField] private Color normalSkyTint =
+    [SerializeField]
+    private Color normalSkyTint =
         new Color32(128, 128, 128, 255);
 
     [SerializeField] private float normalSunSize = 0.06f;
@@ -21,7 +29,8 @@ public class ClimateManager : MonoBehaviour
     [SerializeField] private float normalSkyExposure = 1f;
 
     [Header("Extreme Heatwave Skybox")]
-    [SerializeField] private Color extremeSkyTint =
+    [SerializeField]
+    private Color extremeSkyTint =
         new Color32(255, 128, 0, 255);
 
     [SerializeField] private float extremeSunSize = 0.12f;
@@ -30,13 +39,15 @@ public class ClimateManager : MonoBehaviour
     [SerializeField] private float extremeSkyExposure = 0.7f;
 
     [Header("Lighting")]
-    [SerializeField] private Color extremeSunColor =
+    [SerializeField]
+    private Color extremeSunColor =
         new Color32(255, 208, 160, 255);
 
     [SerializeField] private float extremeIntensityMultiplier = 1.8f;
 
     [Header("Atmosphere")]
-    [SerializeField] private Color heatFogColor =
+    [SerializeField]
+    private Color heatFogColor =
         new Color32(227, 216, 197, 255);
 
     [SerializeField] private float extremeFogStart = 40f;
@@ -85,6 +96,16 @@ public class ClimateManager : MonoBehaviour
 
         if (sunLight == null)
             sunLight = RenderSettings.sun;
+
+        if (heatwaveAudio == null)
+            heatwaveAudio = GetComponent<AudioSource>();
+
+        if (heatwaveAudio != null)
+        {
+            heatwaveAudio.playOnAwake = false;
+            heatwaveAudio.loop = false;
+            heatwaveAudio.Stop();
+        }
 
         if (sunLight != null)
         {
@@ -162,10 +183,21 @@ public class ClimateManager : MonoBehaviour
             demoStage = -1;
         }
 
+        int previousStage = currentStage;
+
         currentStage =
             isDemo && demoStage >= 0
                 ? demoStage
                 : naturalStage;
+
+        // Play the warning only when entering the heatwave.
+        if (previousStage != currentStage)
+        {
+            if (currentStage == 1)
+                PlayHeatwaveWarning();
+            else
+                StopHeatwaveWarning();
+        }
 
         float targetSeverity =
             currentStage == 1 ? 1f : 0f;
@@ -298,6 +330,52 @@ public class ClimateManager : MonoBehaviour
             extremeFogEnd,
             severity
         );
+    }
+
+    // Heatwave warning audio
+    private void PlayHeatwaveWarning()
+    {
+        if (heatwaveAudio == null)
+            return;
+
+        StopHeatwaveWarning();
+
+        if (warningSoundDuration <= 0f)
+            return;
+
+        heatwaveAudio.Play();
+
+        warningSoundCoroutine =
+            StartCoroutine(StopWarningAfterDelay());
+    }
+
+    private IEnumerator StopWarningAfterDelay()
+    {
+        yield return new WaitForSecondsRealtime(
+            warningSoundDuration
+        );
+
+        if (heatwaveAudio != null)
+            heatwaveAudio.Stop();
+
+        warningSoundCoroutine = null;
+    }
+
+    private void StopHeatwaveWarning()
+    {
+        if (warningSoundCoroutine != null)
+        {
+            StopCoroutine(warningSoundCoroutine);
+            warningSoundCoroutine = null;
+        }
+
+        if (heatwaveAudio != null)
+            heatwaveAudio.Stop();
+    }
+
+    private void OnDisable()
+    {
+        StopHeatwaveWarning();
     }
 
     private void OnDestroy()
