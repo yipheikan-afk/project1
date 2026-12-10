@@ -11820,7 +11820,7 @@ MonoBehaviour:
   sunLight: {fileID: 1372258871}
   heatwaveAudio: {fileID: 692121046}
   warningSoundDuration: 3
-  heatwaveStartTime: 5
+  heatwaveStartTime: 120
   transitionDuration: 3
   normalSkyTint: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 1}
   normalSunSize: 0.06
@@ -22921,7 +22921,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4207293392497186, guid: 11aaea5348574644a9eb4f4504fcce3f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4207293392497186, guid: 11aaea5348574644a9eb4f4504fcce3f, type: 3}
       propertyPath: m_LocalPosition.z
