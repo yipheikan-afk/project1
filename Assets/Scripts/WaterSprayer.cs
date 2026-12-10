@@ -92,6 +92,7 @@ public class WaterSprayer : MonoBehaviour
     {
         if (sprayEffect == null) return;
 
+
         Transform t = sprayEffect.transform;
         Vector3 dir = aimPoint - t.position;
         float dist = dir.magnitude;
