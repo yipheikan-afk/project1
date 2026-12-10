@@ -86,7 +86,7 @@ public class CropCarrier : MonoBehaviour
         else if (full) status = "Full! Take them to the house";
         else if (canHarvest) status = "Hold F to harvest";
 
-        string t = "Carrying " + Carried + "/" + capacity;
+        string t = "Carrying:    " + Carried + " / " + capacity;
 
         if (promptText != null) promptText.text = status;
         else if (status != "") t += "\n" + status;

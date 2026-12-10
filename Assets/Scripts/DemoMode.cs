@@ -124,15 +124,38 @@ public class DemoMode : MonoBehaviour
     void OnGUI()
     {
         if (!showLabel || !IsOn) return;
-        if (style == null) style = new GUIStyle(GUI.skin.label);
 
-        style.fontSize = Mathf.RoundToInt(Screen.height * 0.022f);
+        if (style == null)
+            style = new GUIStyle(GUI.skin.label);
+
+        style.fontSize = Mathf.RoundToInt(Screen.height * 0.018f);
         style.fontStyle = FontStyle.Bold;
-        style.alignment = TextAnchor.UpperRight;
+        style.alignment = TextAnchor.UpperLeft;
         style.normal.textColor = new Color(1f, 0.85f, 0.3f);
 
-        float line = style.fontSize * 1.4f;
-        GUI.Label(new Rect(Screen.width - 620, 10, 600, 40), "DEMO MODE (F2 to turn off)", style);
-        GUI.Label(new Rect(Screen.width - 620, 10 + line, 600, 40), "F3 +points   F4 fire   F5 +crops   F6 ripen fruit", style);
+        float line = style.fontSize * 1.5f;
+        float x = 20f;
+        float y = Screen.height * 0.4f;
+
+        GUI.Label(new Rect(x, y, 300, line),
+            "DEMO MODE (F2 to turn off)", style);
+
+        GUI.Label(new Rect(x, y + line, 300, line),
+            "F3 - Add points", style);
+
+        GUI.Label(new Rect(x, y + line * 2, 300, line),
+            "F4 - Spawn fire", style);
+
+        GUI.Label(new Rect(x, y + line * 3, 300, line),
+            "F5 - Add deliveries", style);
+
+        GUI.Label(new Rect(x, y + line * 4, 300, line),
+            "F6 - Ripen fruit", style);
+
+        GUI.Label(new Rect(x, y + line * 5, 300, line),
+            "F7 - Extreme heatwave", style);
+
+        GUI.Label(new Rect(x, y + line * 6, 300, line),
+            "F8 - Reset climate", style);
     }
 }
