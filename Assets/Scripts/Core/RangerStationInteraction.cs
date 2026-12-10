@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using TMPro;
 
@@ -9,10 +8,17 @@ public class RangerStationInteraction : MonoBehaviour
     [SerializeField] private GameManager gameManager;
     [SerializeField] private UpgradeMenuUI upgradeMenu;
     [SerializeField] private TMP_Text interactionText;
+    [SerializeField] private CropCarrier cropCarrier;
 
     [Header("Interaction Settings")]
     [SerializeField] private float interactionRadius = 5f;
     [SerializeField] private KeyCode interactionKey = KeyCode.E;
+
+    private void Start()
+    {
+        if (cropCarrier == null)
+            cropCarrier = FindFirstObjectByType<CropCarrier>();
+    }
 
     private void Update()
     {
@@ -31,7 +37,8 @@ public class RangerStationInteraction : MonoBehaviour
             transform.position
         ) <= interactionRadius;
 
-        bool canInteract = gameManager.IsPlaying && isNearby;
+        bool chestHasPriority = cropCarrier != null && cropCarrier.HasStorePriority;
+        bool canInteract = gameManager.IsPlaying && isNearby && !chestHasPriority;
 
         SetPrompt(canInteract);
 
@@ -51,7 +58,6 @@ public class RangerStationInteraction : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
-
         Gizmos.DrawWireSphere(
             transform.position,
             interactionRadius

@@ -21,6 +21,9 @@ public class DemoMode : MonoBehaviour
     [SerializeField] private int cropsToAdd = 10;
     [SerializeField] private float minIgniteDistance = 4f;
 
+    [SerializeField] private KeyCode burnAllKey = KeyCode.F9;
+    [SerializeField] private KeyCode expireTimerKey = KeyCode.F10;
+
     [Header("Display")]
     [SerializeField] private bool showLabel = true;
 
@@ -73,6 +76,13 @@ public class DemoMode : MonoBehaviour
             foreach (CropFruit cf in FindObjectsByType<CropFruit>(FindObjectsSortMode.None))
                 cf.Ripen();
         }
+
+        if (Input.GetKeyDown(burnAllKey))
+            BurnAllCrops();
+
+        if (Input.GetKeyDown(expireTimerKey))
+            gm.ExpireTimer();
+
     }
 
     void SetDemo(bool on)
@@ -121,6 +131,16 @@ public class DemoMode : MonoBehaviour
         if (best != null) best.Ignite();
     }
 
+    void BurnAllCrops()
+    {
+        for (int i = Burnable.All.Count - 1; i >= 0; i--)
+        {
+            if (Burnable.All[i] != null)
+                Burnable.All[i].ForceBurnOut();
+        }
+    }
+
+
     void OnGUI()
     {
         if (!showLabel || !IsOn) return;
@@ -157,5 +177,12 @@ public class DemoMode : MonoBehaviour
 
         GUI.Label(new Rect(x, y + line * 6, 300, line),
             "F8 - Reset climate", style);
+
+        GUI.Label(new Rect(x, y + line * 7, 300, line),
+            "F9 - Burn all crops", style);
+
+        GUI.Label(new Rect(x, y + line * 8, 300, line),
+            "F10 - End timer", style);
+
     }
 }

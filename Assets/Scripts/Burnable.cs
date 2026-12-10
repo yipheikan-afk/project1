@@ -53,6 +53,7 @@ public class Burnable : MonoBehaviour
         if (GameManager.Instance?.Crops?.MarkSaved(gameObject) == true)
         {
             GameManager.Instance.Score?.AddScore(rescuePoints);
+            AudioManager.Instance?.PlayExtinguish();
         }
         immuneUntil = Time.time + immuneTime;
         wet = 0f;
@@ -130,6 +131,20 @@ public class Burnable : MonoBehaviour
         if (!CanHarvest) return 0;
         if (fruit != null) return fruit.Harvest();
         return Harvest() ? 1 : 0;   // prefab with no CropFruit: take the whole plant once
+    }
+
+    public void ForceBurnOut()
+    {
+        if (state == State.Burnt || state == State.Harvested)
+            return;
+
+        if (state == State.Healthy)
+        {
+            state = State.Burning;
+            GameManager.Instance?.Crops?.MarkBurning(gameObject);
+        }
+
+        BurnOut();
     }
 
 }

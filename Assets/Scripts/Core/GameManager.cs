@@ -102,7 +102,14 @@ public class GameManager : MonoBehaviour
 
         remainingTime -= Time.deltaTime;
 
+
         if (scoreManager != null && scoreManager.DeliveredCrops >= deliveryTarget)
+        {
+            EndGame();
+            return;
+        }
+
+        if (cropTracker != null && cropTracker.AllCropsBurnt)
         {
             EndGame();
             return;
@@ -146,9 +153,15 @@ public class GameManager : MonoBehaviour
         finalHealthyRate = cropTracker.HealthyRate;
 
         int delivered = scoreManager != null ? scoreManager.DeliveredCrops : 0;
-        bool farmOk = finalHealthyRate >= requiredHealthyRate;
+        bool allBurnt = cropTracker != null && cropTracker.AllCropsBurnt;
+        bool farmOk = !allBurnt && finalHealthyRate >= requiredHealthyRate;
         bool targetOk = delivered >= deliveryTarget;
         result = (farmOk && targetOk) ? GameResult.Victory : GameResult.Defeat;
+
+        if (result == GameResult.Victory)
+            AudioManager.Instance?.PlayVictory();
+        else
+            AudioManager.Instance?.PlayDefeat();
 
         Time.timeScale = 0f;
 
@@ -231,4 +244,14 @@ public class GameManager : MonoBehaviour
         if (Instance == this)
             Instance = null;
     }
+
+    public void ExpireTimer()
+    {
+        if (!IsPlaying)
+            return;
+
+        remainingTime = 3f;
+   
+    }
+
 }

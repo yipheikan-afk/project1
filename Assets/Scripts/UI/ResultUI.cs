@@ -85,12 +85,14 @@ public class ResultUI : MonoBehaviour
         bool targetOk = delivered >= deliveryTarget;
 
         resultMessageText.text = victory
-            ? "You protected the farm and delivered enough crops!"
-            : (!farmOk && !targetOk)
-                ? "Too much of the farm burned and not enough crops were delivered."
-                : !targetOk
-                    ? "You did not deliver enough crops to the house."
-                    : "Too much of the farm was lost to the fire.";
+    ? "You protected the farm and delivered enough crops!"
+    : cropTracker.AllCropsBurnt
+        ? "All crops on the farm were burnt!"
+        : (!farmOk && !targetOk)
+            ? "Too much of the farm burned and not enough crops were delivered."
+            : !targetOk
+                ? "You did not deliver enough crops to the house."
+                : "Too much of the farm was lost to the fire.";
 
         float finalRate = gameManager.FinalHealthyRate;
 

@@ -154,4 +154,12 @@ public class CropTracker : MonoBehaviour
         harvestedCrops++;
         return true;
     }
+
+    public bool AllCropsBurnt =>
+    IsInitialized
+    && totalCrops > 0
+    && healthyCrops == 0
+    && burningCrops == 0
+    && destroyedCrops > 0;
+
 }

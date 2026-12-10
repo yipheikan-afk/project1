@@ -75,6 +75,7 @@ public class UpgradeManager : MonoBehaviour
 
         waterSprayer.maxWater += capacityIncrease;
         capacityLevel++;
+        AudioManager.Instance?.PlayUpgrade();
 
         Debug.Log("Water capacity upgraded: "
             + waterSprayer.maxWater);
@@ -93,6 +94,7 @@ public class UpgradeManager : MonoBehaviour
 
         waterSprayer.refillPerSecond += refillIncrease;
         refillLevel++;
+        AudioManager.Instance?.PlayUpgrade();
 
         Debug.Log("Refill speed upgraded: "
             + waterSprayer.refillPerSecond);
@@ -113,6 +115,7 @@ public class UpgradeManager : MonoBehaviour
         playerMovement.runSpeed += movementIncrease;
 
         movementLevel++;
+        AudioManager.Instance?.PlayUpgrade();
 
         Debug.Log("Movement speed upgraded: "
             + playerMovement.speed);
@@ -132,5 +135,6 @@ public class UpgradeManager : MonoBehaviour
 
         cropCarrier.AddCapacity(carryIncrease);
         carryLevel++;
+        AudioManager.Instance?.PlayUpgrade();
     }
 }

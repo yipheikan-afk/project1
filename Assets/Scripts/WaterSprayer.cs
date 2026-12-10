@@ -33,6 +33,7 @@ public class WaterSprayer : MonoBehaviour
         {
             Spraying = false;
             SetEffect(false);
+            AudioManager.Instance?.SetRefilling(false);
             return;
         }
 
@@ -41,6 +42,8 @@ public class WaterSprayer : MonoBehaviour
         NearWater = IsNearWater();
         Spraying = Input.GetMouseButton(0) && Water > 0f;
 
+        bool isRefilling = false;
+
         if (Spraying)
         {
             Water = Mathf.Max(minWater, Water - drainPerSecond * Time.deltaTime);
@@ -48,11 +51,13 @@ public class WaterSprayer : MonoBehaviour
             AimEffect();
             DouseFires();
         }
-        else if (NearWater)
+        else if (NearWater && Water < maxWater)
         {
             Water = Mathf.Min(maxWater, Water + refillPerSecond * Time.deltaTime);
+            isRefilling = true;
         }
         SetEffect(Spraying);
+        AudioManager.Instance?.SetRefilling(isRefilling);
     }
 
     Vector3 SprayOrigin()
