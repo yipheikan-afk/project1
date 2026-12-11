@@ -67,7 +67,7 @@ public class PlayerHarvest : MonoBehaviour
         int stored = fruitBox != null ? fruitBox.totalFruitInBox : 0;
         if (counterText != null)
         {
-            counterText.text = $"Carrying Corn: {carriedFruit}  |  Stored in Box: {stored}";
+            counterText.text = $"Carrying Corn: {carriedFruit}    Stored in Box: {stored}";
         }
     }
 }
