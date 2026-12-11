@@ -144,7 +144,7 @@ public class CropCarrier : MonoBehaviour
         else if (full)
             status = "Full! Store crops in the chest";
         else if (canHarvest)
-            status = "Hold E to harvest";
+            status = "Hold F to harvest";
 
         string t = $"Carrying:    {Carried} / {capacity}";
 
